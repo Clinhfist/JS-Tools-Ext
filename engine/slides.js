@@ -59,7 +59,6 @@ CH.slides = (() => {
   return {
     supported,
     start,
-    stop: () => { if (state) state.running = false; },
-    status: () => ({ running: !!state?.running, steps: state?.steps || 0 })
+    stop: () => { if (state) state.running = false; }
   };
 })();

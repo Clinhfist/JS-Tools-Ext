@@ -164,7 +164,6 @@ CH.check = (() => {
 
   return {
     start, present,
-    stop() { if (st) st.running = false; clearTimeout(timer); },
-    status: () => (st ? { ...st, tried: [...st.tried], known: st.known.size, db: !!st.db } : null)
+    stop() { if (st) st.running = false; clearTimeout(timer); }
   };
 })();

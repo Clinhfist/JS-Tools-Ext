@@ -26,14 +26,15 @@ async function sync(force = false) {
     }
 
     const parts = {};
-    for (const name of FILES) {
+    // усі файли качаються паралельно
+    await Promise.all(FILES.map(async name => {
       const text = await fetchText(name);
       const expected = meta.files?.[name]?.sha256;
       if (expected && (await sha256(text)) !== expected) {
         throw new Error(`${name}: хеш не збігається (GitHub ще кешує? спробуйте за хвилину)`);
       }
       parts[name.replace(".json", "")] = JSON.parse(text);
-    }
+    }));
 
     await chrome.storage.local.set({
       db: { version: meta.version, updated: meta.updated, ...parts },
@@ -71,14 +72,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       );
     });
     return;
-  }
-
-  // Фрейм, що з'явився пізніше, питає, чи треба стежити за тестом у цій вкладці
-  if (msg?.type === "autoQuizActive") {
-    chrome.storage.local.get("autoQuiz").then(({ autoQuiz }) =>
-      sendResponse({ active: !!autoQuiz && autoQuiz.tabId === sender.tab?.id && autoQuiz.until > Date.now() })
-    );
-    return true;
   }
 
   // Flow перейшов до наступного модуля: нові фрейми цієї вкладки самі запустять проходження матеріалу

@@ -99,6 +99,5 @@ CH.flow = (() => {
   return {
     start,
     stop() { if (st) st.running = false; clearTimeout(timer); },
-    status: () => ({ ...st })
   };
 })();

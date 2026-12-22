@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
-
 ::-webkit-scrollbar {
   display: none;
 }
@@ -155,17 +153,11 @@
       color: #58a6ff;
     }
 
-    hr {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 10px 0;
-    }
 
 /* ============ Налаштування: бічна панель, що розкривається ============ */
 html, body { overflow: hidden; }
 
 body {
-  width: 320px;
   transition: width .35s cubic-bezier(.4, 0, .2, 1);
 }
 body.settings-open { width: 760px; }  /* ліміт ширини popup у Chrome/Brave — 800px */

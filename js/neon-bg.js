@@ -128,7 +128,8 @@
                         sp: doTwinkle ? 0.25 + Math.random() * 0.9 : 0.05 + Math.random() * 0.08,
                         tw: doTwinkle ? 0.5 + Math.random() * 0.35 : 0.04 + Math.random() * 0.05,
                         twinkle: doTwinkle,
-                        tint: tint,
+                        rgbStr: tint.join(","),
+                        fill: "rgb(" + tint.join(",") + ")",
                         col: COLORS[(Math.random() * COLORS.length) | 0],
                         p: 0,        // прогрес лінії 0..1 (скільки «виросла»)
                         want: false
@@ -188,7 +189,7 @@
                     : 1 - d.tw + d.tw * (0.5 + 0.5 * Math.sin(t * d.sp + d.ph));
                 var alpha = d.a * flicker;
 
-                var tintStr = d.tint[0] + "," + d.tint[1] + "," + d.tint[2];
+                var tintStr = d.rgbStr;
 
                 if (d.star) {
                     // Єдиний плавний градієнт від яскравого центру до прозорого краю —
@@ -206,10 +207,12 @@
                     ctx.fill();
                 } else {
                     // тьмяні фонові зорі — теж із легким відтінком, а не чистим сірим
-                    ctx.fillStyle = "rgba(" + tintStr + "," + alpha * 0.85 + ")";
+                    ctx.fillStyle = d.fill;
+                    ctx.globalAlpha = alpha * 0.85;
                     ctx.beginPath();
                     ctx.arc(d.x, d.y, d.r, 0, 6.2832);
                     ctx.fill();
+                    ctx.globalAlpha = 1;
                 }
 
                 // На піку мерехтіння яскраві мерехтливі зорі дають тонкий
